@@ -1,0 +1,48 @@
+name: Daily Activity Log Bot
+
+on:
+  schedule:
+    # Every day at 06:37 UTC
+    - cron: "37 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-activity-log
+  cancel-in-progress: false
+
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Append daily entry to the log
+        run: |
+          set -e
+          DATE=$(date -u +"%Y-%m-%d")
+          YEAR=$(date -u +"%Y")
+          MONTH=$(date -u +"%m")
+          mkdir -p "data/${YEAR}"
+          FILE="data/${YEAR}/${MONTL}.md"
+          if [ ! -f "$FILE" ]; then
+            echo "# Activity Log — ${YEAR}-${MONTH}" > "$FILE"
+          fi
+          echo "- \`${DATE}\` — automated daily activity entry (commit bot 🤖)" >> "$FILE"
+          echo "{\"last_run\": \"${DATE}\", \"bot\": \"github-actions\", \"repo\": \"activity-tracker\"}" > stats.json
+
+      - name: Commit and push
+        run: |
+          set -e
+          git config user.name "Divin AGBENOHEVI"
+          git config user.email "166262591+divtona@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to commit today."
+          else
+            git commit -m "bot: daily activity log $(date -u +"%Y-%m-%d")"
+            git push
+          fi
