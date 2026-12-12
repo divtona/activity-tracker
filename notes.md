@@ -6,3 +6,4 @@ refactor: minor cleanup @ Sat Dec 12 17:25:24 GMT 2026
 chore: keep notes current @ Sat Dec 12 17:25:25 GMT 2026
 docs: small copy edit @ Sat Dec 12 17:25:26 GMT 2026
 docs: fix phrasing @ Sat Dec 12 17:25:27 GMT 2026
+chore: light housekeeping @ Sat Dec 12 17:25:28 GMT 2026
