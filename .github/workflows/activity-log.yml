@@ -27,7 +27,7 @@ jobs:
           YEAR=$(date -u +"%Y")
           MONTH=$(date -u +"%m")
           mkdir -p "data/${YEAR}"
-          FILE="data/${YEAR}/${MONTL}.md"
+          FILE="data/${YEAR}/${MONTH}.md"
           if [ ! -f "$FILE" ]; then
             echo "# Activity Log — ${YEAR}-${MONTH}" > "$FILE"
           fi
